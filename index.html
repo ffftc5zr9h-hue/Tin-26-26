@@ -1,0 +1,2014 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="cloud">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ôn tập Tin học 12</title>
+  <style>
+    /* =====================================================================
+       1. BIẾN THIẾT KẾ & 3 CHỦ ĐỀ (MÂY HỒNG 3 MÀU RÕ NÉT / TỐI / BIỂN)
+       ===================================================================== */
+    :root {
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      --glass-alpha: 0.42;
+      --glass-blur: 18px;
+      --radius-xl: 22px;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+
+      /* Chủ đề mặc định: MÂY HỒNG (Xanh da trời tươi + Trắng mây + Hồng phấn rõ nét) */
+      --bg-base: #e0f2fe;
+      --bg-mesh:
+        radial-gradient(circle at 12% 16%, rgba(56, 189, 248, 0.78) 0%, rgba(125, 211, 252, 0.45) 34%, transparent 62%),
+        radial-gradient(circle at 86% 18%, rgba(244, 114, 182, 0.65) 0%, rgba(249, 168, 212, 0.42) 32%, transparent 60%),
+        radial-gradient(circle at 50% 48%, rgba(255, 255, 255, 0.94) 0%, rgba(248, 250, 252, 0.72) 34%, transparent 66%),
+        radial-gradient(circle at 14% 86%, rgba(96, 165, 250, 0.70) 0%, rgba(125, 211, 252, 0.35) 34%, transparent 62%),
+        radial-gradient(circle at 88% 84%, rgba(244, 114, 182, 0.72) 0%, rgba(251, 207, 232, 0.50) 36%, transparent 66%),
+        linear-gradient(135deg, #7dd3fc 0%, #f8fafc 48%, #fbcfe8 100%);
+
+      --orb-1: rgba(56, 189, 248, 0.55);   /* Xanh da trời đậm vừa */
+      --orb-2: rgba(255, 255, 255, 0.90);  /* Trắng sáng */
+      --orb-3: rgba(244, 114, 182, 0.50);  /* Hồng đậm vừa */
+      --orb-4: rgba(249, 168, 212, 0.65);  /* Hồng phấn rõ nét */
+
+      --glass-rgb: 255, 255, 255;
+      --glass-header-rgb: 255, 255, 255;
+      --glass-border: rgba(255, 255, 255, 0.68);
+      --glass-border-strong: rgba(56, 189, 248, 0.75);
+      --glass-shadow: 0 14px 36px -10px rgba(15, 23, 42, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+
+      --text-main: #0f172a;
+      --text-muted: #334155;
+      --text-subtle: #475569;
+
+      --accent: #0ea5e9;
+      --accent-2: #f472b6;
+
+      --code-bg: rgba(15, 23, 42, 0.07);
+      --code-text: #0369a1;
+
+      --opt-bg-alpha: 0.48;
+      --opt-hover: rgba(255, 255, 255, 0.78);
+      --opt-selected: rgba(125, 211, 252, 0.42);
+      --opt-selected-border: rgba(14, 165, 233, 0.9);
+
+      --ok-bg: rgba(16, 185, 129, 0.22);
+      --ok-border: rgba(5, 150, 105, 0.88);
+      --ok-text: #047857;
+
+      --err-bg: rgba(244, 63, 94, 0.20);
+      --err-border: rgba(225, 29, 72, 0.88);
+      --err-text: #be123c;
+    }
+
+    /* Chủ đề 2: TỐI */
+    html[data-theme="dark"], body[data-theme="dark"] {
+      --bg-base: #070b18;
+      --bg-mesh:
+        radial-gradient(circle at 15% 18%, rgba(99, 102, 241, 0.45) 0%, transparent 52%),
+        radial-gradient(circle at 85% 20%, rgba(168, 85, 247, 0.36) 0%, transparent 50%),
+        radial-gradient(circle at 80% 85%, rgba(20, 184, 166, 0.34) 0%, transparent 55%),
+        linear-gradient(135deg, #0b1026 0%, #070b18 55%, #061826 100%);
+
+      --orb-1: rgba(99, 102, 241, 0.50);
+      --orb-2: rgba(45, 212, 191, 0.38);
+      --orb-3: rgba(168, 85, 247, 0.42);
+      --orb-4: rgba(56, 189, 248, 0.36);
+
+      --glass-rgb: 22, 32, 54;
+      --glass-header-rgb: 15, 23, 42;
+      --glass-border: rgba(255, 255, 255, 0.18);
+      --glass-border-strong: rgba(56, 189, 248, 0.65);
+      --glass-shadow: 0 18px 42px -12px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+
+      --text-main: #f8fafc;
+      --text-muted: #cbd5e1;
+      --text-subtle: #94a3b8;
+
+      --accent: #38bdf8;
+      --accent-2: #a855f7;
+
+      --code-bg: rgba(2, 6, 23, 0.72);
+      --code-text: #7dd3fc;
+
+      --opt-bg-alpha: 0.44;
+      --opt-hover: rgba(51, 65, 85, 0.68);
+      --opt-selected: rgba(56, 189, 248, 0.26);
+      --opt-selected-border: rgba(56, 189, 248, 0.88);
+
+      --ok-bg: rgba(16, 185, 129, 0.24);
+      --ok-border: rgba(52, 211, 153, 0.90);
+      --ok-text: #6ee7b7;
+
+      --err-bg: rgba(244, 63, 94, 0.24);
+      --err-border: rgba(251, 113, 133, 0.90);
+      --err-text: #fda4af;
+    }
+
+    /* Chủ đề 3: BIỂN */
+    html[data-theme="ocean"], body[data-theme="ocean"] {
+      --bg-base: #041d2e;
+      --bg-mesh:
+        radial-gradient(circle at 14% 20%, rgba(6, 182, 212, 0.50) 0%, transparent 54%),
+        radial-gradient(circle at 86% 22%, rgba(45, 212, 191, 0.42) 0%, transparent 52%),
+        radial-gradient(circle at 75% 84%, rgba(56, 189, 248, 0.45) 0%, transparent 56%),
+        linear-gradient(135deg, #062c43 0%, #05445e 48%, #031926 100%);
+
+      --orb-1: rgba(6, 182, 212, 0.52);
+      --orb-2: rgba(45, 212, 191, 0.44);
+      --orb-3: rgba(56, 189, 248, 0.46);
+      --orb-4: rgba(16, 185, 129, 0.36);
+
+      --glass-rgb: 10, 48, 72;
+      --glass-header-rgb: 7, 36, 54;
+      --glass-border: rgba(125, 211, 252, 0.28);
+      --glass-border-strong: rgba(45, 212, 191, 0.78);
+      --glass-shadow: 0 18px 42px -12px rgba(2, 12, 24, 0.60), inset 0 1px 0 rgba(186, 230, 253, 0.22);
+
+      --text-main: #f0f9ff;
+      --text-muted: #bae6fd;
+      --text-subtle: #7dd3fc;
+
+      --accent: #2dd4bf;
+      --accent-2: #38bdf8;
+
+      --code-bg: rgba(2, 20, 34, 0.75);
+      --code-text: #5eead4;
+
+      --opt-bg-alpha: 0.44;
+      --opt-hover: rgba(14, 74, 104, 0.68);
+      --opt-selected: rgba(45, 212, 191, 0.26);
+      --opt-selected-border: rgba(45, 212, 191, 0.90);
+
+      --ok-bg: rgba(16, 185, 129, 0.26);
+      --ok-border: rgba(52, 211, 153, 0.92);
+      --ok-text: #6ee7b7;
+
+      --err-bg: rgba(244, 63, 94, 0.24);
+      --err-border: rgba(251, 113, 133, 0.90);
+      --err-text: #fda4af;
+    }
+
+    /* =====================================================================
+       2. RESET & NỀN CỐ ĐỊNH 3 MÀU + 4 KHỐI CẦU ÁNH SÁNG
+       ===================================================================== */
+    *, *::before, *::after { box-sizing: border-box; }
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-base);
+    }
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background-color: var(--bg-base);
+      color: var(--text-main);
+      min-height: 100vh;
+      line-height: 1.55;
+      overflow-x: hidden;
+      transition: color 0.25s ease;
+    }
+
+    button {
+      font-family: inherit;
+      color: inherit;
+      cursor: pointer;
+      border: none;
+      background: transparent;
+    }
+
+    .no-select {
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      user-select: none;
+    }
+
+    /* Nền mesh gradient cố định xuyên suốt khi cuộn */
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      overflow: hidden;
+      pointer-events: none;
+      background-color: var(--bg-base);
+      background-image: var(--bg-mesh);
+      transition: background 0.35s ease;
+    }
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(72px);
+      will-change: transform;
+    }
+    .orb-1 {
+      width: 52vw; height: 52vw; max-width: 640px; max-height: 640px;
+      background: var(--orb-1);
+      top: -12%; left: -10%;
+      animation: drift1 18s ease-in-out infinite alternate;
+    }
+    .orb-2 {
+      width: 44vw; height: 44vw; max-width: 540px; max-height: 540px;
+      background: var(--orb-2);
+      top: 28%; left: 30%;
+      animation: drift2 22s ease-in-out infinite alternate;
+    }
+    .orb-3 {
+      width: 50vw; height: 50vw; max-width: 620px; max-height: 620px;
+      background: var(--orb-3);
+      top: -8%; right: -10%;
+      animation: drift3 20s ease-in-out infinite alternate;
+    }
+    .orb-4 {
+      width: 48vw; height: 48vw; max-width: 580px; max-height: 580px;
+      background: var(--orb-4);
+      bottom: -14%; right: -6%;
+      animation: drift1 24s ease-in-out infinite alternate-reverse;
+    }
+
+    @keyframes drift1 {
+      from { transform: translate(0, 0) scale(1); }
+      to { transform: translate(7vw, 6vh) scale(1.08); }
+    }
+    @keyframes drift2 {
+      from { transform: translate(0, 0) scale(0.96); }
+      to { transform: translate(-6vw, 7vh) scale(1.08); }
+    }
+    @keyframes drift3 {
+      from { transform: translate(0, 0) scale(1); }
+      to { transform: translate(-7vw, 8vh) scale(1.1); }
+    }
+
+    /* =====================================================================
+       3. HIỆU ỨNG LIQUID GLASS / GLASSMORPHISM
+       ===================================================================== */
+    .glass-panel {
+      background: rgba(var(--glass-rgb), var(--glass-alpha));
+      backdrop-filter: blur(var(--glass-blur)) saturate(160%);
+      -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(160%);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow);
+      border-radius: var(--radius-xl);
+    }
+
+    .glass-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(var(--glass-header-rgb), calc(var(--glass-alpha) + 0.08));
+      backdrop-filter: blur(calc(var(--glass-blur) + 4px)) saturate(165%);
+      -webkit-backdrop-filter: blur(calc(var(--glass-blur) + 4px)) saturate(165%);
+      border-bottom: 1px solid var(--glass-border);
+      box-shadow: 0 8px 26px -10px rgba(15, 23, 42, 0.12);
+    }
+
+    .glass-pill {
+      background: rgba(var(--glass-rgb), calc(var(--glass-alpha) + 0.08));
+      backdrop-filter: blur(12px) saturate(155%);
+      -webkit-backdrop-filter: blur(12px) saturate(155%);
+      border: 1px solid var(--glass-border);
+      border-radius: 999px;
+      transition: all 0.16s ease;
+    }
+    .glass-pill:hover:not(:disabled) {
+      background: var(--opt-hover);
+      border-color: var(--glass-border-strong);
+    }
+    .glass-pill.active {
+      background: var(--opt-selected);
+      border-color: var(--opt-selected-border);
+      font-weight: 700;
+      box-shadow: 0 0 0 1px var(--opt-selected-border);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #ffffff;
+      font-weight: 700;
+      border-radius: 999px;
+      box-shadow: 0 10px 24px -6px rgba(14, 165, 233, 0.45);
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+    .btn-primary:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow: 0 14px 28px -6px rgba(244, 114, 182, 0.55);
+    }
+    .btn-primary:active:not(:disabled) { transform: translateY(0); }
+
+    /* =====================================================================
+       4. THANH CÔNG CỤ TỐI GIẢN 2 HÀNG
+       ===================================================================== */
+    .container {
+      width: 100%;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    .header-inner {
+      padding: 10px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .top-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .theme-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px;
+    }
+    .theme-btn {
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      transition: all 0.16s ease;
+    }
+    .theme-btn.active {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #ffffff;
+      box-shadow: 0 4px 12px -4px rgba(14, 165, 233, 0.5);
+    }
+
+    .slider-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 14px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+    input[type="range"].glass-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 92px;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.42);
+      outline: none;
+    }
+    input[type="range"].glass-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      border: 2px solid #ffffff;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22);
+    }
+
+    .lesson-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      padding-top: 8px;
+      border-top: 1px solid var(--glass-border);
+    }
+    .lesson-btn {
+      padding: 6px 13px;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    /* =====================================================================
+       5. NỘI DUNG CÂU HỎI, KHUNG KẾT QUẢ & NÚT NỘP BÀI CUỐI TRANG
+       ===================================================================== */
+    .main-wrap {
+      padding: 20px 0 56px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .questions-col {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .section-heading {
+      margin: 6px 4px 0;
+      font-size: 16.5px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .q-card {
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .q-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .q-badge {
+      padding: 4px 11px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .q-lesson {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-subtle);
+    }
+    .q-text {
+      margin: 0;
+      font-size: 15.5px;
+      font-weight: 600;
+      line-height: 1.6;
+      white-space: pre-line;
+    }
+
+    .code-block {
+      margin: 0;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      line-height: 1.6;
+      background: var(--code-bg);
+      color: var(--code-text);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      overflow-x: auto;
+      white-space: pre;
+    }
+
+    .opts-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      background: rgba(var(--glass-rgb), var(--opt-bg-alpha));
+      border: 1px solid var(--glass-border);
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 14.5px;
+      line-height: 1.5;
+      transition: all 0.15s ease;
+    }
+    .option-btn:hover:not(:disabled) {
+      background: var(--opt-hover);
+      border-color: var(--glass-border-strong);
+      transform: translateY(-1px);
+    }
+    .option-btn:disabled { cursor: default; }
+    .option-btn.selected {
+      background: var(--opt-selected);
+      border-color: var(--opt-selected-border);
+      box-shadow: 0 0 0 1px var(--opt-selected-border);
+    }
+    .option-btn.correct {
+      background: var(--ok-bg) !important;
+      border-color: var(--ok-border) !important;
+    }
+    .option-btn.wrong {
+      background: var(--err-bg) !important;
+      border-color: var(--err-border) !important;
+    }
+
+    .opt-letter {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 800;
+      background: rgba(var(--glass-rgb), 0.72);
+      border: 1px solid var(--glass-border);
+    }
+    .opt-content {
+      flex: 1;
+      word-break: break-word;
+    }
+
+    /* Câu Đúng / Sai */
+    .tf-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .tf-row {
+      padding: 13px 15px;
+      border-radius: var(--radius-lg);
+      background: rgba(var(--glass-rgb), calc(var(--opt-bg-alpha) * 0.92));
+      border: 1px solid var(--glass-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .tf-text-col {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 14.5px;
+    }
+    .tf-btns {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .tf-pill {
+      min-width: 74px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      background: rgba(var(--glass-rgb), 0.65);
+      border: 1px solid var(--glass-border);
+      transition: all 0.15s ease;
+    }
+    .tf-pill:hover:not(:disabled) {
+      background: var(--opt-hover);
+      border-color: var(--glass-border-strong);
+    }
+    .tf-pill:disabled { cursor: default; }
+    .tf-pill.selected {
+      background: var(--opt-selected);
+      border-color: var(--opt-selected-border);
+      box-shadow: 0 0 0 1px var(--opt-selected-border);
+    }
+    .tf-pill.correct {
+      background: var(--ok-bg) !important;
+      border-color: var(--ok-border) !important;
+      color: var(--ok-text);
+    }
+    .tf-pill.wrong {
+      background: var(--err-bg) !important;
+      border-color: var(--err-border) !important;
+      color: var(--err-text);
+    }
+
+    .feedback-box {
+      padding-top: 12px;
+      border-top: 1px solid var(--glass-border);
+      font-size: 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .fb-ok { color: var(--ok-text); font-weight: 700; margin: 0; }
+    .fb-err { color: var(--err-text); font-weight: 700; margin: 0; }
+    .fb-note { color: var(--text-muted); margin: 0; }
+
+    /* Khu vực Nộp bài ở cuối trang */
+    .submit-footer {
+      padding: 24px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 10px;
+      margin-top: 6px;
+    }
+    .submit-main-btn {
+      padding: 14px 36px;
+      font-size: 15.5px;
+      letter-spacing: 0.01em;
+    }
+
+    /* Khung Kết quả sau khi nộp */
+    .result-card {
+      padding: 22px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .result-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .score-big {
+      font-size: 44px;
+      font-weight: 900;
+      line-height: 1;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .sig-box {
+      padding: 14px 16px;
+      border-radius: var(--radius-lg);
+      min-width: 220px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .sig-code {
+      margin: 0;
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+    }
+    .result-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px solid var(--glass-border);
+    }
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .filter-btn {
+      padding: 7px 14px;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+
+    /* =====================================================================
+       6. MODAL XÁC NHẬN & TOAST
+       ===================================================================== */
+    .hidden { display: none !important; }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(15, 23, 42, 0.45);
+      backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-box {
+      width: 100%;
+      max-width: 420px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      padding-top: 4px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 70;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      pointer-events: none;
+      white-space: nowrap;
+      max-width: 92vw;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    @media (max-width: 600px) {
+      .tf-row { flex-direction: column; align-items: flex-start; }
+      .q-card { padding: 16px; }
+    }
+  </style>
+</head>
+<body data-theme="cloud">
+  <!-- Nền 3 màu cố định + 4 khối cầu ánh sáng -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="orb orb-4"></div>
+  </div>
+
+  <!-- Thanh kính mờ trên cùng (Tối giản đúng 2 hàng) -->
+  <header class="glass-header">
+    <div class="container header-inner">
+      <!-- Hàng 1: 3 Chủ đề + Thanh trượt Kính mờ -->
+      <div class="top-row">
+        <div class="glass-pill theme-group" role="group" aria-label="Chọn chủ đề">
+          <button type="button" data-theme-btn="cloud" class="theme-btn active">Mây Hồng</button>
+          <button type="button" data-theme-btn="dark" class="theme-btn">Tối</button>
+          <button type="button" data-theme-btn="ocean" class="theme-btn">Biển</button>
+        </div>
+
+        <label class="glass-pill slider-pill">
+          <span>Kính mờ</span>
+          <input id="glassSlider" type="range" min="0" max="100" step="1" value="50" class="glass-slider" />
+        </label>
+      </div>
+
+      <!-- Hàng 2: Lọc bài học -->
+      <div class="lesson-bar">
+        <button type="button" data-lesson="all" class="glass-pill lesson-btn active">Tất cả</button>
+        <button type="button" data-lesson="6" class="glass-pill lesson-btn">Bài 6</button>
+        <button type="button" data-lesson="7" class="glass-pill lesson-btn">Bài 7</button>
+        <button type="button" data-lesson="8" class="glass-pill lesson-btn">Bài 8</button>
+        <button type="button" data-lesson="9" class="glass-pill lesson-btn">Bài 9</button>
+        <button type="button" data-lesson="23" class="glass-pill lesson-btn">Bài 23</button>
+        <button type="button" data-lesson="24" class="glass-pill lesson-btn">Bài 24</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Nội dung chính -->
+  <main class="container main-wrap">
+    <!-- Khung Kết quả (chỉ hiện sau khi bấm Nộp bài) -->
+    <div id="resultCard" class="glass-panel result-card hidden">
+      <div class="result-top">
+        <div>
+          <p style="margin:0;font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--text-subtle);">Kết quả bài làm</p>
+          <div style="display:flex;align-items:baseline;gap:8px;margin:6px 0;">
+            <span id="scoreValue" class="score-big">0.00</span>
+            <span style="font-size:14px;color:var(--text-muted);font-weight:600;">/ 10 điểm</span>
+          </div>
+          <p id="scoreSummaryText" style="margin:0 0 4px;font-size:14px;font-weight:700;"></p>
+          <p id="scoreDetailText" style="margin:0;font-size:12.5px;color:var(--text-subtle);"></p>
+        </div>
+
+        <div class="glass-pill sig-box">
+          <span style="font-size:11px;font-weight:700;text-transform:uppercase;color:var(--text-subtle);">Mã xác thực SHA-256</span>
+          <p id="shaSignatureText" class="sig-code">----------------</p>
+          <button id="copyHashBtn" type="button" class="btn-primary" style="padding:7px 12px;font-size:12px;">
+            Sao chép mã
+          </button>
+        </div>
+      </div>
+
+      <div class="result-bar">
+        <div class="filter-group">
+          <button type="button" data-review="all" class="glass-pill filter-btn active">Xem tất cả</button>
+          <button type="button" data-review="wrong" class="glass-pill filter-btn">Chỉ xem câu sai</button>
+        </div>
+        <button id="retryBtn" type="button" class="btn-primary" style="padding:8px 18px;font-size:13px;">
+          Làm lại bài
+        </button>
+      </div>
+    </div>
+
+    <!-- Danh sách câu hỏi -->
+    <section id="questionsContainer" class="questions-col"></section>
+
+    <!-- Khu vực Nộp bài đặt ở cuối trang -->
+    <div id="submitFooter" class="glass-panel submit-footer">
+      <button id="submitBottomBtn" type="button" class="btn-primary submit-main-btn">
+        Nộp bài &amp; Xem đáp án
+      </button>
+    </div>
+  </main>
+
+  <!-- Modal xác nhận nộp bài (không dùng alert/confirm) -->
+  <div id="confirmModal" class="modal-backdrop hidden">
+    <div class="glass-panel modal-box">
+      <h3 style="margin:0;font-size:17px;font-weight:800;">Xác nhận nộp bài</h3>
+      <p id="confirmModalMsg" style="margin:0;font-size:14px;color:var(--text-muted);"></p>
+      <div class="modal-actions">
+        <button id="confirmCancelBtn" type="button" class="glass-pill" style="padding:8px 16px;font-size:13px;font-weight:700;">Tiếp tục làm</button>
+        <button id="confirmOkBtn" type="button" class="btn-primary" style="padding:8px 18px;font-size:13px;">Nộp bài ngay</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast thông báo -->
+  <div id="toastBox" class="glass-panel toast hidden"></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* ===================================================================
+         1. NGÂN HÀNG ĐẦY ĐỦ 60 CÂU TN + 6 CÂU ĐÚNG/SAI (24 Ý)
+            Đáp án mã hóa bằng token ẩn trong IIFE (XOR/mod)
+         =================================================================== */
+      const RAW_BANK = [
+        {
+          lesson: 6,
+          mcq: [
+            {
+              id: "b6-1",
+              q: "Câu 1: Không gian mạng (thế giới ảo) được định nghĩa là gì?",
+              opts: [
+                "Môi trường được tạo ra nhờ sử dụng mạng máy tính, trong đó Internet là không gian mạng lớn nhất.",
+                "Một không gian vật lí nơi đặt các máy chủ và thiết bị định tuyến của nhà mạng.",
+                "Các địa điểm công cộng có cung cấp dịch vụ truy cập máy tính như quán cà phê Internet.",
+                "Toàn bộ dữ liệu được lưu trữ trên ổ đĩa cứng của một máy tính cá nhân không nối mạng."
+              ],
+              k: "a7f2c0"
+            },
+            {
+              id: "b6-2",
+              q: "Câu 2: Tình huống nào sau đây KHÔNG phải là giao tiếp trong không gian mạng?",
+              opts: [
+                "Trao đổi với trợ lí ảo (chatbot) trên trang web tuyển sinh của một trường đại học.",
+                "Tham gia một lớp học trực tuyến qua phần mềm hội nghị truyền hình.",
+                "Hai người bạn gọi điện thoại video (FaceTime) để trao đổi bài tập.",
+                "Hẹn gặp bạn trực tiếp để trò chuyện tại một quán cà phê Internet."
+              ],
+              k: "b4e193",
+              note: "Hẹn gặp mặt trực tiếp là giao tiếp trong thế giới thực."
+            },
+            {
+              id: "b6-3",
+              q: "Câu 3: Bốn yếu tố quan trọng thể hiện ứng xử nhân văn trong không gian mạng là gì?",
+              opts: [
+                "Tôn trọng, Ẩn danh, Nhanh chóng, Hỗ trợ.",
+                "Tôn trọng, Lịch sự, Thấu hiểu, Hỗ trợ.",
+                "Lịch sự, Bảo mật, Cạnh tranh, Thấu hiểu.",
+                "Tôn trọng, Phê phán, Chia sẻ, Ẩn danh."
+              ],
+              k: "c9d341"
+            },
+            {
+              id: "b6-4",
+              q: "Câu 4: Theo SGK Tin học 12, việc thực hiện các quy tắc ứng xử trên mạng xã hội phù hợp với quy định của pháp luật được ban hành theo văn bản nào?",
+              opts: [
+                "Luật Giao dịch điện tử năm 2005.",
+                "Nghị định số 15/2020/NĐ-CP của Chính phủ.",
+                "Quyết định số 874/QĐ-BTTTT ngày 17/6/2021.",
+                "Thông tư số 32/2018/TT-BGDĐT."
+              ],
+              k: "d2a852"
+            },
+            {
+              id: "b6-5",
+              q: "Câu 5: Ưu điểm nổi bật của hình thức hội nghị truyền hình so với hội nghị trực tiếp truyền thống là gì?",
+              opts: [
+                "Giúp tiết kiệm thời gian, chi phí di chuyển và ăn ở mà vẫn đảm bảo hiệu quả công việc.",
+                "Hoàn toàn không bị ảnh hưởng bởi các sự cố kĩ thuật hay đường truyền mạng.",
+                "Truyền tải đầy đủ mọi tín hiệu phi ngôn ngữ tốt hơn giao tiếp mặt đối mặt.",
+                "Loại bỏ hoàn toàn mọi nguy cơ mất an toàn bảo mật thông tin."
+              ],
+              k: "e1b764"
+            },
+            {
+              id: "b6-6",
+              q: "Câu 6: Vì sao giao tiếp bằng tin nhắn văn bản hoặc thư điện tử trong không gian mạng dễ gây ra hiểu lầm không đáng có?",
+              opts: [
+                "Vì người gửi không thể sử dụng tiếng Việt có dấu khi gửi tin nhắn.",
+                "Vì tin nhắn văn bản luôn bị gián đoạn do phần mềm không tương thích.",
+                "Vì thiếu các tín hiệu phi ngôn ngữ như nét mặt, ngôn ngữ cơ thể và biểu cảm giọng nói.",
+                "Vì không thể lưu giữ lại nội dung cuộc trò chuyện để xem lại."
+              ],
+              k: "f5c926"
+            },
+            {
+              id: "b6-7",
+              q: "Câu 7: Trong các biểu hiện của ứng xử nhân văn, nội dung \"không phát tán thông tin riêng tư của người khác khi chưa được phép, không ép buộc người khác chấp nhận quan điểm của mình\" thuộc yếu tố nào?",
+              opts: ["Hỗ trợ.", "Tôn trọng.", "Thấu hiểu.", "Cẩn trọng."],
+              k: "18a4d5"
+            },
+            {
+              id: "b6-8",
+              q: "Câu 8: Hành vi nào sau đây thể hiện ứng xử nhân văn trong không gian mạng?",
+              opts: [
+                "Đăng lên mạng xã hội bức ảnh chụp bạn trong một tư thế không đẹp để trêu đùa.",
+                "Chụp đoạn nhật kí riêng tư của bạn rồi gửi vào nhóm chat của lớp.",
+                "Sử dụng ngôn từ khiếm nhã khi phê phán sai sót của bạn trên diễn đàn.",
+                "Ngăn không cho bạn đăng tải lên mạng đoạn video quay cảnh hai bạn trong lớp xô xát."
+              ],
+              k: "29e6b7"
+            },
+            {
+              id: "b6-9",
+              q: "Câu 9: Khi tham gia một cuộc trò chuyện qua video (học trực tuyến hoặc họp nhóm), hành vi nào sau đây thể hiện sự lịch sự và ứng xử đúng mực?",
+              opts: [
+                "Mặc trang phục lịch sự, giữ thái độ đúng đắn và không để lộ cảnh quan không phù hợp.",
+                "Tự ý ghi hình lại cuộc gọi và chia sẻ công khai lên mạng xã hội mà không báo trước.",
+                "Liên tục gửi các tin nhắn quảng cáo không liên quan vào khung chat cuộc họp.",
+                "Sử dụng nhiều từ lóng khó hiểu để thể hiện cá tính riêng trước tập thể."
+              ],
+              k: "34c2f8"
+            },
+            {
+              id: "b6-10",
+              q: "Câu 10: Khi đọc một bài viết trên diễn đàn học tập có quan điểm trái ngược với mình, cách ứng xử nào sau đây là phù hợp nhất?",
+              opts: [
+                "Tấn công cá nhân tác giả bài viết để bảo vệ quan điểm của mình đến cùng.",
+                "Kêu gọi bạn bè cùng vào bình luận chê bai, báo cáo xoá tài khoản của tác giả.",
+                "Đọc kĩ bài viết, giữ bình tĩnh, tôn trọng quan điểm của họ và trao đổi phản bác một cách lịch sự.",
+                "Chia sẻ bài viết về trang cá nhân kèm theo những lời lẽ khiêu khích."
+              ],
+              k: "47d1ea"
+            }
+          ],
+          tf: []
+        },
+        {
+          lesson: 7,
+          mcq: [
+            {
+              id: "b7-1",
+              q: "Câu 1: HTML là viết tắt của cụm từ tiếng Anh nào sau đây?",
+              opts: [
+                "Hyperlink Text Management Language.",
+                "Hypertext Markup Language.",
+                "High Transfer Machine Language.",
+                "Home Text Markup Language."
+              ],
+              k: "52b919"
+            },
+            {
+              id: "b7-2",
+              q: "Câu 2: Tệp văn bản nguồn của một trang web viết bằng ngôn ngữ HTML thường có phần mở rộng là gì?",
+              opts: [".docx hoặc .doc", ".py hoặc .txt", ".html hoặc .htm", ".pdf hoặc .rtf"],
+              k: "61f38e"
+            },
+            {
+              id: "b7-3",
+              q: "Câu 3: Cú pháp nào sau đây dùng để viết dòng chú thích trong tệp mã nguồn HTML?",
+              opts: [
+                "<!-- Đây là chú thích -->",
+                "// Đây là chú thích",
+                "# Đây là chú thích",
+                "/* Đây là chú thích */"
+              ],
+              k: "73a5cc"
+            },
+            {
+              id: "b7-4",
+              q: "Câu 4: Trong danh sách các phần mềm sau, phần mềm nào là trình duyệt web dùng để hiển thị trang HTML?",
+              opts: ["Notepad.", "Notepad++.", "Sublime Text.", "Mozilla Firefox."],
+              k: "84d72b"
+            },
+            {
+              id: "b7-5",
+              q: "Câu 5: Phát biểu nào sau đây đúng khi nói về thẻ đôi và thẻ đơn trong HTML?",
+              opts: [
+                "Thẻ đôi chỉ có thẻ bắt đầu, còn thẻ đơn có cả thẻ bắt đầu và thẻ kết thúc.",
+                "Thẻ đôi có thẻ bắt đầu và thẻ kết thúc (có thêm dấu /), còn thẻ đơn chỉ có thẻ bắt đầu như <hr> hoặc <br>.",
+                "Thẻ đơn không được coi là một phần tử HTML.",
+                "Tên thẻ HTML bắt buộc phải viết bằng chữ in hoa thì trình duyệt mới hiểu."
+              ],
+              k: "95e2ad"
+            },
+            {
+              id: "b7-6",
+              q: "Câu 6: Vai trò của phần tử <meta charset=\"utf-8\"> đặt bên trong phần tử <head> là gì?",
+              opts: [
+                "Mô tả cách mã hoá văn bản trên trang web theo bảng mã Unicode UTF-8.",
+                "Tạo một dòng tiêu đề lớn nhất hiển thị ở đầu thân trang web.",
+                "Chèn một đường kẻ ngang phân tách các đoạn văn bản.",
+                "Định nghĩa nút gốc bắt buộc của toàn bộ tệp HTML."
+              ],
+              k: "a6c140"
+            },
+            {
+              id: "b7-7",
+              q: "Câu 7: Trong cấu trúc cơ bản của tệp HTML, nhận định nào sau đây về phần tử <title> là đúng?",
+              opts: [
+                "Nằm trong phần tử <body> và có thể chứa nhiều thẻ <h1> bên trong.",
+                "Nằm bên ngoài phần tử <html>, ngay trước dòng <!DOCTYPE html>.",
+                "Nằm trong phần tử <head>, mô tả tên trang web và phải là văn bản thường, không chứa phần tử con.",
+                "Dùng để tạo đoạn văn bản hoàn chỉnh hiển thị trên thân trang web."
+              ],
+              k: "b7f892"
+            },
+            {
+              id: "b7-8",
+              q: "Câu 8: Trong đoạn mã HTML: <p>Thông tin này in <b>đậm</b> và in <i>nghiêng</i>.</p>, phần tử <p> có bao nhiêu phần tử con trực tiếp?",
+              opts: [
+                "0 phần tử con.",
+                "1 phần tử con.",
+                "3 phần tử con.",
+                "2 phần tử con (<b> và <i>)."
+              ],
+              k: "c8e31f"
+            },
+            {
+              id: "b7-9",
+              q: "Câu 9: Khi soạn thảo mã HTML trong phần mềm Notepad++, để phần mềm nhận diện cú pháp và tô màu hỗ trợ đúng ngôn ngữ HTML, người dùng thực hiện chuỗi lệnh nào?",
+              opts: [
+                "File → Save As → HTML.",
+                "Language → H → HTML.",
+                "View → Syntax → HTML.",
+                "Encoding → Convert to HTML."
+              ],
+              k: "d9a651",
+              note: "Notepad++ dùng Language → H → HTML; Sublime Text dùng View → Syntax → HTML."
+            },
+            {
+              id: "b7-10",
+              q: "Câu 10: Một học sinh gõ đoạn mã <p>Xin      chào\nViệt Nam</p> (có 6 dấu cách giữa 'Xin' và 'chào', nhấn phím Enter trước 'Việt Nam'). Khi mở bằng trình duyệt web, dòng chữ hiển thị như thế nào?",
+              opts: [
+                "Xin chào Việt Nam (trên cùng một dòng, chỉ có 1 dấu cách giữa các từ).",
+                "Xin      chào và xuống dòng hiển thị Việt Nam.",
+                "Xin chào và tự động vẽ một đường kẻ ngang ở giữa.",
+                "Trình duyệt báo lỗi không hiển thị được nội dung."
+              ],
+              k: "eaf424",
+              note: "Trình duyệt tự gộp nhiều dấu cách liên tiếp và phím Enter thành 1 dấu cách."
+            }
+          ],
+          tf: [
+            {
+              id: "b7-tf1",
+              lesson: 7,
+              stem: "Cho đoạn mã nguồn của một trang web đơn giản:",
+              code: "<!DOCTYPE html>\n<html>\n  <head>\n    <meta charset=\"utf-8\">\n    <title>Giới thiệu lớp 12A</title>\n  </head>\n  <body>\n    <div>\n      <h1>Lớp 12A</h1>\n      <p>Đoàn kết và <em>chăm ngoan</em></p>\n    </div>\n  </body>\n</html>",
+              items: [
+                { label: "a", text: "Dòng <!DOCTYPE html> thông báo cho trình duyệt biết đây là tệp định dạng HTML và không được coi là một phần tử HTML.", k: "1a4c82" },
+                { label: "b", text: "Trong cây thông tin của trang web trên, phần tử <html> là phần tử gốc (root) duy nhất.", k: "2b5d94" },
+                { label: "c", text: "Trong đoạn mã trên, phần tử <div> là phần tử con trực tiếp của phần tử <head>.", k: "3c6ea7", note: "Phần tử <div> là con trực tiếp của <body>, không phải <head>." },
+                { label: "d", text: "Nếu muốn thêm một đường kẻ ngang ngăn cách giữa tiêu đề <h1> và đoạn <p>, ta có thể chèn thẻ đơn <hr> vào giữa hai phần tử này.", k: "4d7fb6" }
+              ]
+            },
+            {
+              id: "b7-tf2",
+              lesson: 7,
+              stem: "Một nhóm học sinh tìm hiểu về phần mềm soạn thảo HTML và cấu trúc các phần tử trong tệp trang web.",
+              items: [
+                { label: "a", text: "Có thể soạn thảo tệp HTML bằng phần mềm soạn thảo văn bản đơn giản như Notepad (Windows) hoặc TextEdit (MacOS).", k: "5e8ac8" },
+                { label: "b", text: "Phần mềm Sublime Text là một trình duyệt web chuyên dùng để mở xem các trang web trên Internet.", k: "6f9bd1", note: "Sublime Text là phần mềm soạn thảo mã nguồn, không phải trình duyệt web." },
+                { label: "c", text: "Trong Sublime Text, để phần mềm hỗ trợ hiển thị cú pháp HTML cần chọn lệnh View → Syntax → HTML.", k: "7a1cea" },
+                { label: "d", text: "Khi soạn thảo tệp HTML, nếu người dùng viết tên thẻ bằng chữ in hoa như <P>Nội dung</P> thì trình duyệt sẽ báo lỗi và không hiển thị được đoạn văn bản đó.", k: "8b2df3", note: "HTML không phân biệt chữ hoa/thường trong tên thẻ." }
+              ]
+            }
+          ]
+        },
+        {
+          lesson: 8,
+          mcq: [
+            {
+              id: "b8-1",
+              q: "Câu 1: Trong HTML, các thẻ định dạng tiêu đề mục có mấy cấp độ và được kí hiệu như thế nào?",
+              opts: [
+                "3 cấp độ: từ <h1> đến <h3>.",
+                "5 cấp độ: từ <h1> đến <h5>.",
+                "6 cấp độ: từ <h1> đến <h6> với độ quan trọng giảm dần.",
+                "6 cấp độ: từ <h1> đến <h6> với độ quan trọng tăng dần."
+              ],
+              k: "12d4a6"
+            },
+            {
+              id: "b8-2",
+              q: "Câu 2: Trong bảng các thẻ định dạng kiểu chữ của HTML, thẻ <mark> có tác dụng gì?",
+              opts: [
+                "Đánh dấu nổi bật (highlight) đoạn chữ.",
+                "Gạch ngang giữa chữ để đánh dấu xoá.",
+                "Đưa chữ lên vị trí chỉ số trên.",
+                "Giảm cỡ chữ nhỏ hơn chữ bình thường."
+              ],
+              k: "23e5b8"
+            },
+            {
+              id: "b8-3",
+              q: "Câu 3: Để định dạng màu chữ, phông chữ và cỡ chữ trong HTML5, ta sử dụng thuộc tính nào sau đây?",
+              opts: ["charset.", "align.", "format.", "style."],
+              k: "34f6c3"
+            },
+            {
+              id: "b8-4",
+              q: "Câu 4: Thẻ nào sau đây dùng để đánh dấu xoá văn bản bằng một nét gạch giữa chữ?",
+              opts: ["<small>", "<del>", "<sub>", "<em>"],
+              k: "45a7d5"
+            },
+            {
+              id: "b8-5",
+              q: "Câu 5: Vì sao trong HTML5, các thẻ <strong> và <em> được khuyến khích sử dụng nhiều hơn thẻ <b> và <i>?",
+              opts: [
+                "Vì thẻ <b> và <i> không thể hiển thị trên các trình duyệt hiện đại.",
+                "Vì thẻ <strong> và <em> tự động đổi màu chữ sang màu đỏ.",
+                "Vì ngoài tác dụng in đậm, in nghiêng, thẻ <strong> và <em> còn mang ý nghĩa nhấn mạnh về mặt ngữ nghĩa của nội dung.",
+                "Vì thẻ <strong> và <em> là các thẻ đơn nên viết ngắn gọn hơn."
+              ],
+              k: "56b8ea"
+            },
+            {
+              id: "b8-6",
+              q: "Câu 6: Sự khác biệt giữa cặp thẻ <div>...</div> và <span>...</span> trong HTML là gì?",
+              opts: [
+                "Phần tử <div> tạo khối bắt đầu trên dòng mới, còn phần tử <span> hiển thị trên cùng dòng đang viết.",
+                "Phần tử <div> chỉ dùng để định dạng tiêu đề, còn phần tử <span> dùng để tạo bảng.",
+                "Phần tử <div> không thể chứa hình ảnh, còn phần tử <span> chứa được cả trang web.",
+                "Phần tử <div> luôn in đậm văn bản, còn phần tử <span> luôn in nghiêng văn bản."
+              ],
+              k: "67c9fc"
+            },
+            {
+              id: "b8-7",
+              q: "Câu 7: Khi muốn áp dụng nhiều định dạng phông chữ đồng thời trong cùng một thuộc tính style (ví dụ cả màu sắc, phông chữ và cỡ chữ), các cặp đặc tính: giá trị được ngăn cách với nhau bởi dấu nào?",
+              opts: ["Dấu phẩy (,).", "Dấu hai chấm (:).", "Dấu gạch chéo (/).", "Dấu chấm phẩy (;)."],
+              k: "78da17"
+            },
+            {
+              id: "b8-8",
+              q: "Câu 8: Để hiển thị biểu thức toán học \"delta = b² - 4ac\" đúng định dạng số mũ trên trang web, cách viết mã HTML nào sau đây đúng?",
+              opts: [
+                "delta = b<sub>2</sub> - 4ac",
+                "delta = b<sup>2</sup> - 4ac",
+                "delta = b<small>2</small> - 4ac",
+                "delta = b<mark>2</mark> - 4ac"
+              ],
+              k: "89eb29"
+            },
+            {
+              id: "b8-9",
+              q: "Câu 9: Đoạn mã HTML nào sau đây định dạng đúng dòng chữ \"Bài toán:\" màu đỏ trên cùng một dòng với tiêu đề mức 3 \"Giải phương trình bậc 2\"?",
+              opts: [
+                "<h3><span style=\"color:red\">Bài toán:</span> Giải phương trình bậc 2</h3>",
+                "<h3><div style=\"color:red\">Bài toán:</div> Giải phương trình bậc 2</h3>",
+                "<h3><p style=\"color:red\">Bài toán:</p> Giải phương trình bậc 2</h3>",
+                "<h3 style=\"color:red\">Bài toán:</h3> Giải phương trình bậc 2"
+              ],
+              k: "9afc30",
+              note: "Thẻ <span> hiển thị nội tuyến trên cùng một dòng."
+            },
+            {
+              id: "b8-10",
+              q: "Câu 10: Cho đoạn mã: <p>Thẻ p tạo đoạn nội dung,</p><p>thẻ div tạo khối.<br>Các thẻ này dùng style.</p>. Khi hiển thị trên trình duyệt, nội dung trên xuất hiện thành mấy dòng?",
+              opts: ["1 dòng.", "2 dòng.", "3 dòng.", "4 dòng."],
+              k: "ab1d4e",
+              note: "Gồm 3 dòng: đoạn <p> đầu, đoạn trước <br>, và đoạn sau <br>."
+            }
+          ],
+          tf: []
+        },
+        {
+          lesson: 9,
+          mcq: [
+            {
+              id: "b9-1",
+              q: "Câu 1: Trong HTML, cặp thẻ nào sau đây dùng để định nghĩa một danh sách có thứ tự?",
+              opts: ["<ol>...</ol>", "<ul>...</ul>", "<dl>...</dl>", "<dt>...</dt>"],
+              k: "bc2e54"
+            },
+            {
+              id: "b9-2",
+              q: "Câu 2: Để tạo một danh sách mô tả gồm tên thuật ngữ và phần giải thích tương ứng, ta sử dụng bộ ba thẻ HTML nào?",
+              opts: ["<ul>, <ol>, <li>", "<table>, <tr>, <td>", "<ol>, <dt>, <li>", "<dl>, <dt>, <dd>"],
+              k: "cd3f6b"
+            },
+            {
+              id: "b9-3",
+              q: "Câu 3: Trong cấu trúc tạo bảng HTML, thẻ nào dùng để tạo một hàng của bảng?",
+              opts: ["<td>", "<tr>", "<th>", "<caption>"],
+              k: "de4a7d"
+            },
+            {
+              id: "b9-4",
+              q: "Câu 4: Trong thuộc tính style của danh sách không có thứ tự, đặc tính list-style-type nhận một trong bốn giá trị nào sau đây?",
+              opts: [
+                "1, A, a, I.",
+                "solid, dotted, double, none.",
+                "disc, circle, square, none.",
+                "left, right, center, justify."
+              ],
+              k: "ef5b82"
+            },
+            {
+              id: "b9-5",
+              q: "Câu 5: Trong thẻ <ol>, thuộc tính type và thuộc tính start lần lượt có tác dụng gì?",
+              opts: [
+                "Chọn màu chữ và chọn kiểu viền cho danh sách.",
+                "Xác định kiểu đánh thứ tự (1, A, a, I, i) và xác định giá trị bắt đầu đánh số.",
+                "Xác định kí tự đầu dòng (hình tròn, hình vuông) và khoảng cách lề trái.",
+                "Xác định số lượng mục tối đa và chiều rộng của danh sách."
+              ],
+              k: "f16c91"
+            },
+            {
+              id: "b9-6",
+              q: "Câu 6: Vì sao khi thiết lập kích thước bảng bằng đặc tính width và height trong thuộc tính style, SGK khuyến cáo KHÔNG nên dùng đơn vị px?",
+              opts: [
+                "Do các thiết bị hiển thị có sự khác nhau về kích thước và số điểm ảnh nên bảng có thể hiển thị không đúng như mong đợi.",
+                "Do HTML5 không còn hỗ trợ đơn vị px cho các phần tử bảng.",
+                "Do đơn vị px chỉ dùng được cho thẻ <td> mà không dùng được cho thẻ <table>.",
+                "Do đơn vị px làm mất khung viền của bảng khi hiển thị."
+              ],
+              k: "137da8"
+            },
+            {
+              id: "b9-7",
+              q: "Câu 7: Khi định dạng khung viền bảng bằng thuộc tính con border trong style có dạng \"độ_dày_theo_px kiểu_viền [màu_viền]\", nhận định nào sau đây đúng?",
+              opts: [
+                "Cả ba giá trị phải cách nhau bằng dấu phẩy và màu viền là bắt buộc.",
+                "Chỉ cần khai báo màu viền, hai giá trị đầu có thể bỏ qua.",
+                "Kiểu viền nhận một trong các giá trị: disc, circle, square, none.",
+                "Hai giá trị đầu là bắt buộc, màu viền mặc định là màu đen và có thể bỏ qua."
+              ],
+              k: "248ebf"
+            },
+            {
+              id: "b9-8",
+              q: "Câu 8: Để tạo một danh sách có thứ tự đánh số theo chữ số La Mã viết thường bắt đầu từ i, ii, iii, ta viết thẻ mở nào sau đây?",
+              opts: ["<ul type=\"i\">", "<ol type=\"I\">", "<ol type=\"i\">", "<ol style=\"list-style-type: i\">"],
+              k: "359fc6"
+            },
+            {
+              id: "b9-9",
+              q: "Câu 9: Trong một bảng HTML, ở hàng thứ nhất ta có ô <th rowspan=\"3\">Họ và tên</th>. Khi viết mã cho hai hàng kế tiếp (hàng 2 và hàng 3), ta cần xử lí cột đầu tiên như thế nào?",
+              opts: [
+                "Bỏ qua cặp thẻ <th> hoặc <td> tại vị trí cột đầu tiên ở cả hai hàng tiếp theo.",
+                "Vẫn viết đủ cặp thẻ <td></td> rỗng tại cột đầu tiên của hai hàng tiếp theo.",
+                "Thêm thuộc tính colspan=\"3\" vào cột đầu tiên của hàng thứ hai.",
+                "Lặp lại đúng thẻ <th rowspan=\"3\">Họ và tên</th> ở cả hai hàng tiếp theo."
+              ],
+              k: "46a1dc"
+            },
+            {
+              id: "b9-10",
+              q: "Câu 10: Để tạo một danh sách lồng nhau gồm mục lớn là \"THỂ THAO\" (trong danh sách không thứ tự) chứa bên trong các mục con đánh số 1. Bóng đá, 2. Bơi, cách đặt cấu trúc thẻ nào sau đây là đúng?",
+              opts: [
+                "Đặt cặp thẻ <ol>...</ol> nằm bên ngoài cặp thẻ <ul>...</ul>.",
+                "Đặt cặp thẻ <ol>...</ol> ngay sau thẻ đóng </li> của mục THỂ THAO.",
+                "Đặt cặp thẻ <ul>...</ul> nằm bên trong thẻ <caption> của mục THỂ THAO.",
+                "Đặt cặp thẻ <ol>...</ol> nằm bên trong cặp thẻ <li>THỂ THAO ... </li>."
+              ],
+              k: "57b2e3"
+            }
+          ],
+          tf: []
+        },
+        {
+          lesson: 23,
+          mcq: [
+            {
+              id: "b23-1",
+              q: "Câu 1: Cáp quang sử dụng loại tín hiệu nào sau đây để truyền dẫn dữ liệu?",
+              opts: ["Tín hiệu điện.", "Sóng âm thanh.", "Tín hiệu ánh sáng.", "Sóng siêu âm."],
+              k: "68c3fa"
+            },
+            {
+              id: "b23-2",
+              q: "Câu 2: Cáp đôi dây xoắn (cáp xoắn) sử dụng loại đầu nối và cổng kết nối nào trong các mạng cục bộ hiện nay?",
+              opts: ["RJ45.", "HDMI.", "VGA.", "PS/2."],
+              k: "79d410"
+            },
+            {
+              id: "b23-3",
+              q: "Câu 3: Thế hệ mạng thông tin di động GSM nào bắt đầu cho phép truyền dữ liệu số nói chung (gửi email, truy cập Internet, truyền âm thanh, hình ảnh) với tốc độ tới 40 Mb/s?",
+              opts: ["Mạng 2G.", "Mạng 3G.", "Mạng 4G.", "Mạng 5G."],
+              k: "8ae525"
+            },
+            {
+              id: "b23-4",
+              q: "Câu 4: Các chuẩn mạng không dây Wi-Fi phổ biến (như 802.11n, 802.11ac, 802.11ad) thuộc họ giao thức nào sau đây?",
+              opts: ["TCP/IP.", "Bluetooth 5.0.", "GSM.", "IEEE 802.11."],
+              k: "9bf637"
+            },
+            {
+              id: "b23-5",
+              q: "Câu 5: Tại sao trong cáp xoắn người ta xoắn các đôi dây đồng lại với nhau?",
+              opts: [
+                "Giúp hạn chế ảnh hưởng của nhiễu từ môi trường xung quanh, giữ tín hiệu truyền ổn định.",
+                "Giúp dây cáp có thể truyền được tín hiệu ánh sáng thay vì tín hiệu điện.",
+                "Giúp tăng khoảng cách truyền hiệu quả lên đến 5000 m không cần thiết bị trung gian.",
+                "Giúp giảm số lượng dây dẫn từ 8 sợi xuống còn 2 sợi."
+              ],
+              k: "ac1744"
+            },
+            {
+              id: "b23-6",
+              q: "Câu 6: Vì sao không thể dùng cáp quang thay thế hoàn toàn cho cáp xoắn để cắm trực tiếp vào mọi máy tính cá nhân trong mạng cục bộ thông thường?",
+              opts: [
+                "Vì cáp quang có tốc độ truyền dữ liệu chậm hơn cáp xoắn rất nhiều.",
+                "Vì cáp quang dễ bị ảnh hưởng bởi nhiễu điện từ trong phòng máy.",
+                "Vì các máy tính trong mạng cục bộ sử dụng tín hiệu điện nên khi dùng cáp quang cần có bộ chuyển đổi tín hiệu quang – điện.",
+                "Vì cáp quang chỉ truyền được dữ liệu trong phạm vi dưới 10 m."
+              ],
+              k: "bd285e"
+            },
+            {
+              id: "b23-7",
+              q: "Câu 7: Mạng thông tin di động 5G có ưu thế nổi bật nào khiến nó rất phù hợp với các ứng dụng Internet vạn vật (IoT)?",
+              opts: [
+                "Chỉ cung cấp dịch vụ nghe gọi và nhắn tin SMS nên rất tiết kiệm pin.",
+                "Tốc độ truyền đạt tới 10 Gb/s, độ trễ rất thấp và hỗ trợ số lượng thiết bị kết nối rất lớn.",
+                "Không cần sử dụng các trạm thu phát sóng BTS trên mặt đất.",
+                "Chỉ hoạt động trong phạm vi dưới 4 cm nên bảo mật tuyệt đối."
+              ],
+              k: "ce3969"
+            },
+            {
+              id: "b23-8",
+              q: "Câu 8: Một bệnh viện cần kết nối mạng tốc độ cao, ổn định giữa các khu nhà khoa phòng cách nhau khoảng 600 m trong khuôn viên. Theo Bảng các chuẩn Ethernet, loại cáp nào phù hợp để triển khai đường truyền này?",
+              opts: [
+                "Cáp đồng trục chuẩn 10BASE2 (tối đa 185 m).",
+                "Cáp xoắn UTP chuẩn 10BASE-T (tối đa 100 m).",
+                "Cáp xoắn bọc kim STP chuẩn 1000Base-CX (tối đa 25 m).",
+                "Cáp quang (như chuẩn 100BASE-FX hoặc 1000BASE-LX cáp đơn mode)."
+              ],
+              k: "df4a7b"
+            },
+            {
+              id: "b23-9",
+              q: "Câu 9: Một người dùng muốn kết nối không dây điện thoại thông minh với loa di động trong phòng khách ở khoảng cách 5 m để nghe nhạc. Công nghệ kết nối nào phù hợp và tiện lợi nhất?",
+              opts: ["Mạng vệ tinh Starlink.", "Bluetooth.", "Cáp quang đa mode.", "NFC (dưới 4 cm)."],
+              k: "ea5b8d"
+            },
+            {
+              id: "b23-10",
+              q: "Câu 10: Một gia đình mua máy tính để bàn (Desktop PC) đặt ở phòng làm việc và muốn kết nối vào mạng Wi-Fi sẵn có trong nhà mà không muốn kéo dây cáp mạng. Họ cần thực hiện giải pháp kĩ thuật nào?",
+              opts: [
+                "Lắp thêm mô đun thu phát Wi-Fi (dưới dạng bảng mạch mở rộng hoặc thiết bị thu Wi-Fi) cho máy tính để bàn.",
+                "Cắm trực tiếp dây cáp quang từ máy tính để bàn vào bộ phát Wi-Fi.",
+                "Thay thế hệ điều hành của máy tính để bàn bằng hệ điều hành di động.",
+                "Lắp đặt thêm một trạm thu phát BTS ngay trong phòng làm việc."
+              ],
+              k: "fb6c98"
+            }
+          ],
+          tf: [
+            {
+              id: "b23-tf1",
+              lesson: 23,
+              stem: "Một công ti thiết kế hạ tầng đường truyền có dây cho văn phòng làm việc và trung tâm dữ liệu.",
+              items: [
+                { label: "a", text: "Cáp quang gồm hai loại chính là cáp đa mode (multimode) và cáp đơn mode (single mode), trong đó cáp đơn mode có đường kính rất nhỏ và truyền xa hơn.", k: "9c3ea0" },
+                { label: "b", text: "Cáp quang có tính bảo mật cao vì khó lấy trộm tín hiệu trên đường truyền và không bị ảnh hưởng bởi nhiễu điện từ.", k: "ad4fb2" },
+                { label: "c", text: "Cáp xoắn chuẩn 1000Base-T (CAT 6) có thể truyền dữ liệu hiệu quả ở khoảng cách lên tới 2000 m mà không cần thiết bị chuyển tiếp.", k: "be5ac5", note: "Cáp xoắn CAT 6 chuẩn 1000Base-T chỉ truyền hiệu quả khoảng 100 m." },
+                { label: "d", text: "Để kết nối trực tiếp máy chủ với dàn đĩa mạng (NAS) đòi hỏi băng thông cao và ổn định, giải pháp sử dụng cáp quang là rất phù hợp.", k: "cf6bd4" }
+              ]
+            },
+            {
+              id: "b23-tf2",
+              lesson: 23,
+              stem: "Một nhóm học sinh so sánh các loại hình đường truyền không dây phổ biến hiện nay (vệ tinh, GSM, Wi-Fi, Bluetooth).",
+              items: [
+                { label: "a", text: "Mạng thông tin di động toàn cầu GSM hoạt động dựa trên hệ thống nhiều trạm thu phát sóng (BTS) chuyển tiếp tín hiệu cho nhau.", k: "d17ce6" },
+                { label: "b", text: "Mạng vệ tinh có ưu điểm vùng phủ sóng rất rộng, giúp kết nối Internet tại những nơi khó thi công cáp như sa mạc, rừng sâu, đỉnh núi cao.", k: "e28df8" },
+                { label: "c", text: "Wi-Fi và Bluetooth có tốc độ truyền và phạm vi ứng dụng giống hệt nhau nên có thể thay thế hoàn toàn cho nhau trong mọi trường hợp.", k: "f39ea9", note: "Bluetooth có tốc độ thấp ~1 Mb/s và phạm vi hẹp ~10 m, khác hẳn Wi-Fi." },
+                { label: "d", text: "Nếu một văn phòng cần mạng không dây tốc độ cao hàng Gigabit/s trong cùng một phòng họp, việc lựa chọn thiết bị hỗ trợ chuẩn Wi-Fi 802.11ac hoặc 802.11ad sẽ đáp ứng tốt hơn nhiều so với chuẩn 802.11b.", k: "14afbc" }
+              ]
+            }
+          ]
+        },
+        {
+          lesson: 24,
+          mcq: [
+            {
+              id: "b24-1",
+              q: "Câu 1: Yếu tố nào sau đây có ảnh hưởng quyết định đến việc thiết kế mạng cục bộ của một tổ chức?",
+              opts: [
+                "Mục đích xây dựng mạng và mức độ sử dụng mạng.",
+                "Tính mĩ thuật, màu sắc của vỏ hộp các thiết bị mạng.",
+                "Thương hiệu bàn ghế đặt trong phòng máy tính.",
+                "Số lượng phần mềm trò chơi giải trí cài đặt trên máy trạm."
+              ],
+              k: "157da0"
+            },
+            {
+              id: "b24-2",
+              q: "Câu 2: Trong quy trình 4 bước thiết kế mạng, công việc \"xác định cấu trúc kết nối, mô hình tương tác trong mạng và giao thức mạng\" thuộc bước nào?",
+              opts: [
+                "Bước 1: Khảo sát và phân tích hiện trạng.",
+                "Bước 3: Thiết kế vật lí (kĩ thuật).",
+                "Bước 2: Thiết kế logic.",
+                "Bước 4: Lựa chọn hệ điều hành mạng."
+              ],
+              k: "268eb2"
+            },
+            {
+              id: "b24-3",
+              q: "Câu 3: Cấu trúc mạng cơ bản nào kết nối các thiết bị trên một vòng kín, dữ liệu truyền theo một chiều từ thiết bị này sang thiết bị kia rồi quay lại thiết bị ban đầu?",
+              opts: [
+                "Cấu trúc dạng tuyến (bus topology).",
+                "Cấu trúc dạng vòng (ring topology).",
+                "Cấu trúc hình sao (star topology).",
+                "Cấu trúc phân cấp."
+              ],
+              k: "379fc1"
+            },
+            {
+              id: "b24-4",
+              q: "Câu 4: Quy tắc \"5-4-3\" khi mở rộng mạng cục bộ bằng Repeater trong cùng một miền xung đột quy định điều gì?",
+              opts: [
+                "Không quá 5 máy tính, 4 Switch và 3 Router.",
+                "Không quá 5 tầng nhà, 4 phòng máy và 3 máy chủ.",
+                "Không quá 5 Repeater, 4 phân đoạn mạng và 3 Hub.",
+                "Không quá 5 phân đoạn mạng, không quá 4 Repeater và không quá 3 phân đoạn có máy tính."
+              ],
+              k: "48a1df"
+            },
+            {
+              id: "b24-5",
+              q: "Câu 5: Vì sao khi thiết kế mạng cho nhiều phòng thực hành (mỗi phòng dùng một Hub), người ta nên nối các Hub của các phòng vào một Switch trung tâm?",
+              opts: [
+                "Vì Switch giúp tách các phân đoạn mạng, giới hạn miền xung đột trong từng phòng và tăng hiệu quả truyền dữ liệu.",
+                "Vì Switch có khả năng thay thế hoàn toàn hệ điều hành mạng trên các máy tính.",
+                "Vì Hub không thể kết nối trực tiếp với các máy tính để bàn.",
+                "Vì Switch tự động phát sóng vệ tinh cho tất cả các phòng học."
+              ],
+              k: "59b2ec"
+            },
+            {
+              id: "b24-6",
+              q: "Câu 6: Vì sao cấu trúc phân cấp (hình sao của các hình sao) rất thích hợp cho mạng cục bộ của một trường học có khoảng 100 máy tính ở nhiều khu vực khác nhau?",
+              opts: [
+                "Vì chỉ cần dùng một dây cáp đồng trục duy nhất chạy xuyên qua tất cả 100 máy tính.",
+                "Vì không cần sử dụng bất kì thiết bị kết nối trung tâm nào.",
+                "Vì có thể tổ chức 2 tầng: tầng dưới dùng hình sao kết nối thiết bị đầu cuối từng khu vực, tầng trên kết nối các khu vực với nhau, dễ mở rộng và quản lí.",
+                "Vì cấu trúc phân cấp hoàn toàn không cần phân đoạn mạng."
+              ],
+              k: "6ac3f6"
+            },
+            {
+              id: "b24-7",
+              q: "Câu 7: Ngoài mục đích giới hạn miền xung đột, phân đoạn mạng còn mang lại lợi ích quan trọng nào sau đây?",
+              opts: [
+                "Làm giảm số lượng cổng kết nối cần thiết xuống bằng 0.",
+                "Giúp bảo vệ dữ liệu quan trọng (tách phân đoạn máy chủ qua Router có tường lửa) và dễ cô lập sự cố ở một phân đoạn mà không ảnh hưởng toàn mạng.",
+                "Tự động tăng tốc độ đường truyền Internet của nhà mạng lên gấp 10 lần.",
+                "Loại bỏ nhu cầu cấu hình địa chỉ IP cho các máy trạm."
+              ],
+              k: "7bd415"
+            },
+            {
+              id: "b24-8",
+              q: "Câu 8: Một phòng thực hành trường học yêu cầu quản trị đơn giản: học sinh không có tài khoản riêng, mỗi máy tạo sẵn một tài khoản ghi trên thân máy, ngồi máy nào đăng nhập tài khoản máy đó. Mô hình kiểm soát mạng nào phù hợp nhất?",
+              opts: [
+                "Mô hình miền (Domain) với máy chủ Domain Controller.",
+                "Mô hình mạng vệ tinh toàn cầu.",
+                "Mô hình cơ sở dữ liệu phân tán.",
+                "Mô hình làm việc nhóm (Workgroup)."
+              ],
+              k: "8ce523"
+            },
+            {
+              id: "b24-9",
+              q: "Câu 9: Một trường học cần mua 1 Switch trung tâm để kết nối: 3 Hub từ 3 phòng thực hành, 1 Hub khu vực văn phòng, 1 Router Wi-Fi và cần thêm vài cổng dự phòng. Loại Switch nào sau đây là lựa chọn tiết kiệm và hợp lí nhất?",
+              opts: ["Switch 8 cổng.", "Switch 32 cổng.", "Switch 4 cổng.", "Switch 24 cổng."],
+              k: "9df634",
+              note: "Cần 3 + 1 + 1 = 5 cổng ngay, chọn Switch 8 cổng vừa đủ và dư 3 cổng dự phòng."
+            },
+            {
+              id: "b24-10",
+              q: "Câu 10: Một công ti có khoảng 30 nhân viên thường xuyên truy cập đồng thời các bài giảng video và hội nghị truyền hình (mỗi luồng video cần từ 0,5 đến 3 Mb/s). Ở bước thiết kế vật lí, nên chọn băng thông chuẩn nào cho mạng cục bộ?",
+              opts: [
+                "Chuẩn 10BASE2 (10 Mb/s) dùng cáp đồng trục.",
+                "Kết nối Bluetooth tốc độ 1 Mb/s cho tất cả máy tính.",
+                "Chuẩn 100Base-TX (Fast Ethernet 100 Mb/s) hoặc tốt hơn là Gigabit Ethernet, đồng bộ thiết bị và cáp mạng.",
+                "Mạng di động 2G cho toàn bộ máy tính để bàn."
+              ],
+              k: "ae174a"
+            }
+          ],
+          tf: [
+            {
+              id: "b24-tf1",
+              lesson: 24,
+              stem: "Ban giám hiệu một trường THPT dự định nâng cấp mạng cục bộ cho 3 phòng máy thực hành (toà A) và khu vực văn phòng (toà C) theo quy trình thiết kế mạng chuẩn.",
+              items: [
+                { label: "a", text: "Trong thiết kế mạng, kinh phí đầu tư chỉ được tính toán cụ thể sau khi đã có thiết kế, từ đó có thể điều chỉnh thiết kế hoặc đầu tư từng phần theo thứ tự ưu tiên.", k: "25ba0e" },
+                { label: "b", text: "Trong mô hình miền (Domain), người dùng được cấp một tài khoản trên toàn miền và có thể đăng nhập từ bất kì máy tính nào trong mạng.", k: "36cb10" },
+                { label: "c", text: "Nếu nhà trường muốn lắp đặt thêm 2 phòng máy thực hành mới ở toà B, việc sử dụng cấu trúc hình sao phân cấp sẽ không thể mở rộng thêm được.", k: "47dc2b", note: "Cấu trúc hình sao phân cấp rất dễ mở rộng bằng cách kết nối thêm vào Switch trung tâm." },
+                { label: "d", text: "Router Wi-Fi dùng để kết nối Internet và cấp sóng không dây cho khu vực văn phòng nên được cắm tốt nhất vào một cổng trên Switch trung tâm.", k: "58ed32" }
+              ]
+            },
+            {
+              id: "b24-tf2",
+              lesson: 24,
+              stem: "Kĩ thuật viên tiến hành thiết kế vật lí và cấu hình mạng cho một văn phòng nhỏ sử dụng hệ điều hành Windows để các máy trạm kết nối được Internet.",
+              items: [
+                { label: "a", text: "Hệ điều hành Windows cung cấp sẵn các công cụ hỗ trợ cấu hình mạng trong cả mô hình workgroup lẫn domain và cấu hình kết nối Internet.", k: "69fe44" },
+                { label: "b", text: "Repeater có chức năng chia nhỏ miền xung đột tín hiệu giống hệt như Switch và không gây ra độ trễ tín hiệu.", k: "7a1f5d", note: "Repeater chỉ khuếch đại tín hiệu, không chia miền xung đột và vẫn gây độ trễ." },
+                { label: "c", text: "Để các máy tính trong mạng cục bộ kết nối được với Internet, cần cấu hình mạng theo giao thức TCP/IP với các tham số như địa chỉ IP, mặt nạ mạng con (subnet mask) và gateway.", k: "8b2a66" },
+                { label: "d", text: "Khi cấu hình trên Router (gateway), có thể bật chế độ DHCP để tự động cấp phát địa chỉ IP động cho các máy tính trong mạng.", k: "9c3b78" }
+              ]
+            }
+          ]
+        }
+      ];
+
+      /* ===================================================================
+         2. GIẢI MÃ TOKEN NỘI BỘ & BĂM SHA-256
+         =================================================================== */
+      const getMcqAns = (tok) => parseInt(tok.slice(-1), 16) % 4;
+      const getTfAns = (tok) => (parseInt(tok.slice(-1), 16) % 2) === 0;
+
+      async function sha256Hex16(str) {
+        try {
+          if (window.crypto && window.crypto.subtle) {
+            const bytes = new TextEncoder().encode(str);
+            const buf = await window.crypto.subtle.digest("SHA-256", bytes);
+            return Array.from(new Uint8Array(buf))
+              .map(b => b.toString(16).padStart(2, "0"))
+              .join("")
+              .slice(0, 16)
+              .toUpperCase();
+          }
+        } catch (e) {}
+        let h1 = 0xdeadbeef, h2 = 0x41c6ce57;
+        for (let i = 0; i < str.length; i++) {
+          const c = str.charCodeAt(i);
+          h1 = Math.imul(h1 ^ c, 2654435761);
+          h2 = Math.imul(h2 ^ c, 1597334677);
+        }
+        h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+        h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+        return ((h1 >>> 0).toString(16).padStart(8, "0") + (h2 >>> 0).toString(16).padStart(8, "0")).toUpperCase();
+      }
+
+      /* ===================================================================
+         3. TRẠNG THÁI ỨNG DỤNG
+         =================================================================== */
+      const state = {
+        lessonFilter: "all",
+        mcqs: [],
+        tfs: [],
+        mcqAnswers: {},
+        tfAnswers: {},
+        submitted: false,
+        reviewFilter: "all",
+        lastHash: "",
+        confirmFn: null
+      };
+
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = document.getElementById("toastBox");
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.remove("hidden");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.add("hidden"), 2600);
+      }
+
+      function copyTextSafe(text) {
+        try {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          ta.setAttribute("readonly", "");
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          const ok = document.execCommand("copy");
+          document.body.removeChild(ta);
+          showToast(ok ? "Đã sao chép mã xác thực!" : "Không thể sao chép tự động.");
+        } catch (e) {
+          showToast("Không thể sao chép tự động.");
+        }
+      }
+
+      /* ===================================================================
+         4. KHỞI TẠO BỘ CÂU HỎI
+         =================================================================== */
+      function buildDeck() {
+        const mcqs = [];
+        const tfs = [];
+        RAW_BANK.forEach(group => {
+          group.mcq.forEach(m => {
+            mcqs.push({
+              id: m.id,
+              lesson: group.lesson,
+              q: m.q,
+              k: m.k,
+              note: m.note || "",
+              opts: m.opts.map((text, origIdx) => ({ text, origIdx }))
+            });
+          });
+          group.tf.forEach(t => tfs.push(t));
+        });
+        state.mcqs = mcqs;
+        state.tfs = tfs;
+      }
+
+      function resetQuiz() {
+        buildDeck();
+        state.mcqAnswers = {};
+        state.tfAnswers = {};
+        state.submitted = false;
+        state.reviewFilter = "all";
+
+        document.querySelectorAll("[data-review]").forEach(b => {
+          b.classList.toggle("active", b.dataset.review === "all");
+        });
+        document.getElementById("resultCard").classList.add("hidden");
+        document.getElementById("submitFooter").classList.remove("hidden");
+
+        renderQuestions();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      /* ===================================================================
+         5. RENDER CÂU HỎI 100% BẰNG createElement & textContent
+         =================================================================== */
+      const isMcqOk = (q) => state.mcqAnswers[q.id] !== undefined && state.mcqAnswers[q.id] === getMcqAns(q.k);
+      const isTfAllOk = (tf) => {
+        const map = state.tfAnswers[tf.id] || {};
+        return tf.items.every(sub => map[sub.label] !== undefined && map[sub.label] === getTfAns(sub.k));
+      };
+
+      function getFilteredMcqs() {
+        return state.mcqs.filter(q => {
+          const matchLesson = state.lessonFilter === "all" || q.lesson === Number(state.lessonFilter);
+          const matchReview = !state.submitted || state.reviewFilter === "all" || !isMcqOk(q);
+          return matchLesson && matchReview;
+        });
+      }
+
+      function getFilteredTfs() {
+        return state.tfs.filter(tf => {
+          const matchLesson = state.lessonFilter === "all" || tf.lesson === Number(state.lessonFilter);
+          const matchReview = !state.submitted || state.reviewFilter === "all" || !isTfAllOk(tf);
+          return matchLesson && matchReview;
+        });
+      }
+
+      function renderQuestions() {
+        const container = document.getElementById("questionsContainer");
+        container.replaceChildren();
+        container.classList.toggle("no-select", !state.submitted);
+
+        const letters = ["A", "B", "C", "D"];
+        const visMcqs = getFilteredMcqs();
+        const visTfs = getFilteredTfs();
+
+        if (visMcqs.length === 0 && visTfs.length === 0) {
+          const card = document.createElement("div");
+          card.className = "glass-panel q-card";
+          card.style.textAlign = "center";
+          const p = document.createElement("p");
+          p.className = "fb-ok";
+          p.style.fontSize = "15.5px";
+          p.textContent = state.submitted && state.reviewFilter === "wrong"
+            ? "Xuất sắc! Không có câu sai nào trong mục đang chọn."
+            : "Không có câu hỏi nào trong mục đang chọn.";
+          card.appendChild(p);
+          container.appendChild(card);
+          return;
+        }
+
+        if (visMcqs.length > 0) {
+          const h = document.createElement("h2");
+          h.className = "section-heading";
+          h.textContent = `Phần I. Trắc nghiệm nhiều phương án lựa chọn (${visMcqs.length} câu)`;
+          container.appendChild(h);
+
+          visMcqs.forEach(q => {
+            const globalIdx = state.mcqs.findIndex(x => x.id === q.id) + 1;
+            const userVal = state.mcqAnswers[q.id];
+
+            const card = document.createElement("article");
+            card.className = "glass-panel q-card";
+
+            const head = document.createElement("div");
+            head.className = "q-header";
+            const badge = document.createElement("span");
+            badge.className = "glass-pill q-badge";
+            badge.textContent = `#${globalIdx}`;
+            const les = document.createElement("span");
+            les.className = "q-lesson";
+            les.textContent = `Bài ${q.lesson}`;
+            head.append(badge, les);
+
+            const qText = document.createElement("p");
+            qText.className = "q-text";
+            qText.textContent = q.q;
+
+            const optsWrap = document.createElement("div");
+            optsWrap.className = "opts-list";
+
+            q.opts.forEach((optObj, dIdx) => {
+              const btn = document.createElement("button");
+              btn.type = "button";
+              btn.className = "option-btn";
+              btn.dataset.mcqId = q.id;
+              btn.dataset.origIdx = String(optObj.origIdx);
+
+              if (!state.submitted) {
+                if (userVal === optObj.origIdx) btn.classList.add("selected");
+              } else {
+                btn.disabled = true;
+                if (optObj.origIdx === getMcqAns(q.k)) btn.classList.add("correct");
+                else if (userVal === optObj.origIdx) btn.classList.add("wrong");
+              }
+
+              const lBadge = document.createElement("span");
+              lBadge.className = "opt-letter";
+              lBadge.textContent = letters[dIdx];
+
+              const content = document.createElement("span");
+              content.className = "opt-content";
+              content.textContent = optObj.text;
+
+              btn.append(lBadge, content);
+              optsWrap.appendChild(btn);
+            });
+
+            card.append(head, qText, optsWrap);
+
+            if (state.submitted) {
+              const fb = document.createElement("div");
+              fb.className = "feedback-box";
+              const st = document.createElement("p");
+              if (isMcqOk(q)) {
+                st.className = "fb-ok";
+                st.textContent = "Chính xác";
+              } else {
+                const rightOrig = getMcqAns(q.k);
+                const rightDisplay = q.opts.findIndex(o => o.origIdx === rightOrig);
+                st.className = "fb-err";
+                st.textContent = `${userVal === undefined ? "Chưa chọn" : "Chưa đúng"} • Đáp án đúng: ${letters[rightDisplay]}`;
+              }
+              fb.appendChild(st);
+              if (q.note) {
+                const noteEl = document.createElement("p");
+                noteEl.className = "fb-note";
+                noteEl.textContent = `Giải thích: ${q.note}`;
+                fb.appendChild(noteEl);
+              }
+              card.appendChild(fb);
+            }
+
+            container.appendChild(card);
+          });
+        }
+
+        if (visTfs.length > 0) {
+          const h = document.createElement("h2");
+          h.className = "section-heading";
+          h.style.marginTop = "8px";
+          h.textContent = `Phần II. Trắc nghiệm Đúng – Sai (${visTfs.length} câu)`;
+          container.appendChild(h);
+
+          visTfs.forEach(tf => {
+            const globalIdx = state.tfs.findIndex(x => x.id === tf.id) + 1;
+            const userMap = state.tfAnswers[tf.id] || {};
+
+            const card = document.createElement("article");
+            card.className = "glass-panel q-card";
+
+            const head = document.createElement("div");
+            head.className = "q-header";
+            const badge = document.createElement("span");
+            badge.className = "glass-pill q-badge";
+            badge.textContent = `Đúng/Sai • Câu ${globalIdx}`;
+            const les = document.createElement("span");
+            les.className = "q-lesson";
+            les.textContent = `Bài ${tf.lesson}`;
+            head.append(badge, les);
+
+            const stem = document.createElement("p");
+            stem.className = "q-text";
+            stem.textContent = tf.stem;
+
+            card.append(head, stem);
+
+            if (tf.code) {
+              const pre = document.createElement("pre");
+              pre.className = "code-block";
+              const code = document.createElement("code");
+              code.textContent = tf.code;
+              pre.appendChild(code);
+              card.appendChild(pre);
+            }
+
+            const list = document.createElement("div");
+            list.className = "tf-list";
+
+            tf.items.forEach(sub => {
+              const uVal = userMap[sub.label];
+              const row = document.createElement("div");
+              row.className = "tf-row";
+
+              const left = document.createElement("div");
+              left.className = "tf-text-col";
+
+              const p = document.createElement("p");
+              p.style.margin = "0";
+              const strong = document.createElement("strong");
+              strong.textContent = `${sub.label}) `;
+              p.append(strong, document.createTextNode(sub.text));
+              left.appendChild(p);
+
+              if (state.submitted) {
+                const rightBool = getTfAns(sub.k);
+                const ok = uVal === rightBool;
+                const fb = document.createElement("p");
+                fb.className = ok ? "fb-ok" : "fb-err";
+                fb.style.fontSize = "12.5px";
+                const msg = ok ? "Chính xác" : `${uVal === undefined ? "Chưa chọn" : "Sai"} (Đáp án: ${rightBool ? "Đúng" : "Sai"})`;
+                fb.textContent = sub.note ? `${msg} — ${sub.note}` : msg;
+                left.appendChild(fb);
+              }
+
+              const btns = document.createElement("div");
+              btns.className = "tf-btns";
+              [true, false].forEach(val => {
+                const b = document.createElement("button");
+                b.type = "button";
+                b.className = "tf-pill";
+                b.textContent = val ? "Đúng" : "Sai";
+                b.dataset.tfId = tf.id;
+                b.dataset.tfLabel = sub.label;
+                b.dataset.tfVal = String(val);
+
+                if (!state.submitted) {
+                  if (uVal === val) b.classList.add("selected");
+                } else {
+                  b.disabled = true;
+                  const rightBool = getTfAns(sub.k);
+                  if (rightBool === val) b.classList.add("correct");
+                  else if (uVal === val) b.classList.add("wrong");
+                }
+                btns.appendChild(b);
+              });
+
+              row.append(left, btns);
+              list.appendChild(row);
+            });
+
+            card.appendChild(list);
+            container.appendChild(card);
+          });
+        }
+      }
+
+      /* ===================================================================
+         6. CHẤM ĐIỂM & TẠO MÃ SHA-256
+         =================================================================== */
+      async function gradeAndFinish() {
+        if (state.submitted) return;
+        state.submitted = true;
+
+        let mcqOk = 0;
+        state.mcqs.forEach(q => { if (isMcqOk(q)) mcqOk++; });
+
+        let tfSubOk = 0;
+        state.tfs.forEach(tf => {
+          const map = state.tfAnswers[tf.id] || {};
+          tf.items.forEach(sub => {
+            if (map[sub.label] !== undefined && map[sub.label] === getTfAns(sub.k)) tfSubOk++;
+          });
+        });
+
+        const totalItems = state.mcqs.length + state.tfs.length * 4;
+        const totalOk = mcqOk + tfSubOk;
+        const pct = totalItems > 0 ? ((totalOk / totalItems) * 100).toFixed(1) : "0.0";
+        const score10 = totalItems > 0 ? ((totalOk / totalItems) * 10).toFixed(2) : "0.00";
+        const nowStr = new Date().toLocaleString("vi-VN");
+
+        const hash = await sha256Hex16(`${totalOk}/${totalItems}|${score10}|MCQ:${mcqOk}|TF:${tfSubOk}|${nowStr}`);
+        state.lastHash = hash;
+
+        document.getElementById("scoreValue").textContent = score10;
+        document.getElementById("scoreSummaryText").textContent = `Đúng ${totalOk} / ${totalItems} mục (${pct}%)`;
+        document.getElementById("scoreDetailText").textContent = `Trắc nghiệm: ${mcqOk}/${state.mcqs.length} câu • Đúng/Sai: ${tfSubOk}/${state.tfs.length * 4} ý`;
+        document.getElementById("shaSignatureText").textContent = hash;
+
+        document.getElementById("resultCard").classList.remove("hidden");
+        document.getElementById("submitFooter").classList.add("hidden");
+
+        renderQuestions();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      /* ===================================================================
+         7. BẢO MẬT CHẠY NGẦM (CHẶN CHUỘT PHẢI, COPY, DEVTOOLS)
+         =================================================================== */
+      document.addEventListener("contextmenu", e => {
+        if (!state.submitted) e.preventDefault();
+      });
+
+      document.addEventListener("keydown", e => {
+        if (state.submitted) return;
+        const k = (e.key || "").toLowerCase();
+        if (
+          e.key === "F12" ||
+          (e.ctrlKey && (k === "c" || k === "u" || k === "s")) ||
+          (e.ctrlKey && e.shiftKey && (k === "i" || k === "j" || k === "c"))
+        ) {
+          e.preventDefault();
+        }
+      });
+
+      /* ===================================================================
+         8. SỰ KIỆN GIAO DIỆN
+         =================================================================== */
+      function countAnsweredInScope() {
+        const visMcqs = getFilteredMcqs();
+        const visTfs = getFilteredTfs();
+        let total = visMcqs.length + visTfs.length * 4;
+        let done = 0;
+        visMcqs.forEach(q => { if (state.mcqAnswers[q.id] !== undefined) done++; });
+        visTfs.forEach(tf => { done += Object.keys(state.tfAnswers[tf.id] || {}).length; });
+        return { done, total };
+      }
+
+      function openConfirm(msg, onOk) {
+        document.getElementById("confirmModalMsg").textContent = msg;
+        state.confirmFn = onOk;
+        document.getElementById("confirmModal").classList.remove("hidden");
+      }
+
+      function closeConfirm() {
+        document.getElementById("confirmModal").classList.add("hidden");
+        state.confirmFn = null;
+      }
+
+      function requestSubmit() {
+        const { done, total } = countAnsweredInScope();
+        const left = total - done;
+        if (left > 0) {
+          openConfirm(`Bạn còn ${left} mục chưa chọn đáp án. Bạn vẫn muốn nộp bài và xem đáp án ngay?`, gradeAndFinish);
+        } else {
+          gradeAndFinish();
+        }
+      }
+
+      document.addEventListener("click", e => {
+        const themeBtn = e.target.closest("[data-theme-btn]");
+        if (themeBtn) {
+          const t = themeBtn.dataset.themeBtn;
+          document.documentElement.setAttribute("data-theme", t);
+          document.body.setAttribute("data-theme", t);
+          document.querySelectorAll("[data-theme-btn]").forEach(b => b.classList.toggle("active", b.dataset.themeBtn === t));
+          return;
+        }
+
+        const lesBtn = e.target.closest("[data-lesson]");
+        if (lesBtn) {
+          state.lessonFilter = lesBtn.dataset.lesson;
+          document.querySelectorAll("[data-lesson]").forEach(b => b.classList.toggle("active", b.dataset.lesson === state.lessonFilter));
+          renderQuestions();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+          return;
+        }
+
+        const optBtn = e.target.closest("[data-mcq-id]");
+        if (optBtn && !state.submitted) {
+          state.mcqAnswers[optBtn.dataset.mcqId] = Number(optBtn.dataset.origIdx);
+          renderQuestions();
+          return;
+        }
+
+        const tfBtn = e.target.closest("[data-tf-id]");
+        if (tfBtn && !state.submitted) {
+          const id = tfBtn.dataset.tfId;
+          if (!state.tfAnswers[id]) state.tfAnswers[id] = {};
+          state.tfAnswers[id][tfBtn.dataset.tfLabel] = (tfBtn.dataset.tfVal === "true");
+          renderQuestions();
+          return;
+        }
+
+        const revBtn = e.target.closest("[data-review]");
+        if (revBtn && state.submitted) {
+          state.reviewFilter = revBtn.dataset.review;
+          document.querySelectorAll("[data-review]").forEach(b => b.classList.toggle("active", b.dataset.review === state.reviewFilter));
+          renderQuestions();
+          return;
+        }
+      });
+
+      // Thanh trượt Kính mờ: alpha từ 0.12 đến 0.72, blur từ 6px đến 28px
+      document.getElementById("glassSlider").addEventListener("input", e => {
+        const v = Number(e.target.value);
+        const alpha = (0.12 + (v / 100) * 0.60).toFixed(2);
+        const blur = Math.round(6 + (v / 100) * 22);
+        document.documentElement.style.setProperty("--glass-alpha", alpha);
+        document.documentElement.style.setProperty("--glass-blur", `${blur}px`);
+      });
+
+      document.getElementById("submitBottomBtn").addEventListener("click", requestSubmit);
+      document.getElementById("retryBtn").addEventListener("click", resetQuiz);
+      document.getElementById("copyHashBtn").addEventListener("click", () => copyTextSafe(state.lastHash));
+      document.getElementById("confirmCancelBtn").addEventListener("click", closeConfirm);
+      document.getElementById("confirmOkBtn").addEventListener("click", () => {
+        const fn = state.confirmFn;
+        closeConfirm();
+        if (fn) fn();
+      });
+
+      resetQuiz();
+    })();
+  </script>
+</body>
+</html>
